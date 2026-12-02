@@ -2,22 +2,53 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <!-- Without this, phones render the page as a ~980px desktop page and shrink it. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
   <title>Elysium</title>
   <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: black;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
     body {
       margin: 0;
-      height: 100vh;
+      /* Fill the visible screen. dvh accounts for mobile browser toolbars,
+         so the title stays centered instead of sitting low and scrolling. */
+      min-height: 100vh;
+      min-height: 100dvh;
       background: black;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: "Times New Roman", serif;
+      /* Keep clear of screen edges and the notch / home indicator. */
+      padding:
+        env(safe-area-inset-top, 0px)
+        max(16px, env(safe-area-inset-right, 0px))
+        env(safe-area-inset-bottom, 0px)
+        max(16px, env(safe-area-inset-left, 0px));
+      font-family: "Times New Roman", Times, serif;
+      overflow-x: hidden;
     }
 
     h1 {
+      margin: 0;
       color: white;
-      font-size: 96px;
       font-weight: normal;
+      line-height: 1;
+      text-align: center;
+      font-size: 64px; /* fallback for older browsers */
+      /* Scales with the screen: 96px on desktop, larger share of the width on
+         phones, and capped by height so it fits a phone held sideways. */
+      font-size: clamp(48px, min(20vw, 28vh), 96px);
     }
   </style>
 </head>
